@@ -352,7 +352,7 @@
 
 <main id="view"></main>
 <footer>ZenoBE - Outil d'aide à la décision et à la prescription - Ces actes restent la responsabilité du prescripteur - Les doses calculées sont automatiques et doivent être contrôlées.</footer>
-<div style="text-align:center;font-size:11px;color:var(--muted);padding:0 16px 14px">version 0.4.33 — 2026 — copyright cchtrn</div>
+<div style="text-align:center;font-size:11px;color:var(--muted);padding:0 16px 14px">version 0.4.34 — 2026 — copyright cchtrn</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -2314,6 +2314,27 @@ function renderCalculateur() {
   if (percState.poids) { var cpw = document.getElementById("calc-poids"); if (cpw) cpw.value = percState.poids; }
 }
 
+function ficheConc(md) {
+  /* Concentration (mg/mL) extraite du texte de la fiche :
+     priorite aux formes liquides (sirop, suspension buvable, solution, flacon...).
+     Reconnaît « 40 mg/mL », « 200 mg/5 mL », « 200 mg par 5 mL », « 100 mg pour 10 mL »... */
+  if (!md) return null;
+  var LIQ = /sirop|suspension|buvable|solution|collyre|gel|flacon|ampoule|sachet|injectable|perfus|goutte/i;
+  var found = [];
+  var m;
+  var re1 = /(\d+(?:[.,]\d+)?)\s*mg\s*\/\s*mL\b/gi;
+  while ((m = re1.exec(md))) {
+    var v1 = parseFloat(m[1].replace(",", "."));
+    if (v1 > 0 && v1 <= 1000) found.push({ v: v1, liq: LIQ.test(md.slice(Math.max(0, m.index - 60), m.index + m[0].length + 60)) });
+  }
+  var re2 = /(\d+(?:[.,]\d+)?)\s*mg\s*(?:\/|par|pour)\s*(\d+(?:[.,]\d+)?)\s*mL\b/gi;
+  while ((m = re2.exec(md))) {
+    var x = parseFloat(m[1].replace(",", ".")), y = parseFloat(m[2].replace(",", "."));
+    if (x > 0 && y > 0 && y <= 100) found.push({ v: Math.round(x / y * 100) / 100, liq: LIQ.test(md.slice(Math.max(0, m.index - 60), m.index + m[0].length + 60)) });
+  }
+  for (var i = 0; i < found.length; i++) if (found[i].liq) return found[i].v;
+  return found.length ? found[0].v : null;
+}
 function fillSchema() {
   var wrap = document.getElementById("calc-schema-wrap");
   var sel = document.getElementById("calc-fiche");
@@ -2360,6 +2381,11 @@ function applySchema() {
   iDose.value = String(p.info.min || "");
   iFreq.value = String(p.info.freq || "");
   iCap.value = String(p.info.capMg || "");
+  var iConc = document.getElementById("calc-conc");
+  if (iConc) {
+    var conc = ficheConc(f.md || "");
+    iConc.value = conc ? String(conc) : "";
+  }
   calcLayout();
   computeDose();
 }
@@ -2577,7 +2603,7 @@ function renderAPropos() {
   html += "</div>";
   html += '<div style="height:14px"></div>';
   html += '<div style="display:grid;gap:8px;font-size:14px">';
-  html += '<div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding:8px 2px"><span style="color:var(--muted)">Version</span><b>0.4.33</b></div>';
+  html += '<div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding:8px 2px"><span style="color:var(--muted)">Version</span><b>0.4.34</b></div>';
   html += '<div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding:8px 2px"><span style="color:var(--muted)">Créateur</span><b>Christophe Chantrain MD, PhD</b></div>';
   html += '<div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding:8px 2px"><span style="color:var(--muted)">Institution</span><b>Groupe santé CHC de Liège et Centre CLEA</b></div>';
   html += '<div style="display:flex;justify-content:space-between;padding:8px 2px"><span style="color:var(--muted)">Copyright</span><b>2026 — cchtrn</b></div>';
