@@ -316,6 +316,22 @@
     .card { border: none; box-shadow: none; padding: 0; }
     main { max-width: 100%; padding: 0; }
   }
+
+/* --- Annuaire (v0.4.33) --- */
+.annwrap { position: relative; }
+.anlist { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.anlist .letterhead { position: sticky; top: 0; z-index: 5; background: var(--accent); color: #fff; font-size: 12px; font-weight: 800; padding: 3px 12px; display: inline-block; border-radius: 6px; margin: 8px 0 2px 8px; }
+.anrow { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 24px 8px 10px; border-bottom: 1px solid var(--border); cursor: pointer; }
+.anrow:last-child { border-bottom: none; }
+.anrow:active { background: var(--accent-soft); }
+.anrow .t { font-size: 14.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: flex; align-items: center; gap: 6px; min-width: 0; }
+.anrow .s { font-size: 11px; color: var(--accent); white-space: nowrap; }
+.anrow .anrow-r { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+.anrail { position: absolute; right: 2px; top: 2px; display: flex; flex-direction: column; z-index: 6; }
+.anrail a { font-size: 10px; font-weight: 700; color: var(--accent); padding: 0 4px; cursor: pointer; }
+/* --- Calculateur live (v0.4.33) --- */
+#calc-adv { margin-top: 12px; border: 1px dashed var(--border); border-radius: 11px; padding: 10px; }
+#calc-adv summary { cursor: pointer; font-weight: 700; color: var(--accent); font-size: 13px; }
 </style>
 </head>
 <body>
@@ -336,7 +352,7 @@
 
 <main id="view"></main>
 <footer>ZenoBE - Outil d'aide à la décision et à la prescription - Ces actes restent la responsabilité du prescripteur - Les doses calculées sont automatiques et doivent être contrôlées.</footer>
-<div style="text-align:center;font-size:11px;color:var(--muted);padding:0 16px 14px">version 0.4.31 — 2026 — copyright cchtrn</div>
+<div style="text-align:center;font-size:11px;color:var(--muted);padding:0 16px 14px">version 0.4.33 — 2026 — copyright cchtrn</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -1449,7 +1465,26 @@ function renderHome() {
   var label = ui.tag ? ui.tag : (q ? "🔎 Résultats" : "Toutes les fiches");
   if (list.length) {
     html += "<p style='font-size:12.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px'>" + esc(label) + " · " + list.length + "</p>";
-    html += '<div class="grid-fiches">' + list.map(cardHtml).join("") + "</div>";
+    if (q) {
+      html += '<div class="anlist">' + list.map(function (f) { return anRowHtml(f); }).join("") + "</div>";
+    } else {
+      var groups = {};
+      list.forEach(function (f) {
+        var L = norm(f.title).replace(/[^a-z0-9]/g, "").charAt(0).toUpperCase();
+        if (!/^[A-Z]$/.test(L)) L = "#";
+        if (!groups[L]) groups[L] = [];
+        groups[L].push(f);
+      });
+      var letters = Object.keys(groups).sort();
+      html += '<div class="annwrap"><div class="anlist">';
+      letters.forEach(function (L) {
+        html += '<div class="letterhead" id="anl-' + L + '">' + L + "</div>";
+        groups[L].forEach(function (f) { html += anRowHtml(f); });
+      });
+      html += '</div><div class="anrail">' + letters.map(function (L) {
+        return '<a onclick="anJump(\'' + L + '\')">' + L + "</a>";
+      }).join("") + "</div></div>";
+    }
   } else {
     var emptyMsg = q || ui.tag ? "Aucune fiche ne correspond." : "Aucune fiche.";
     html += '<div class="empty">' + emptyMsg + "</div>";
@@ -1506,6 +1541,19 @@ function cardHtml(f) {
     "</div>";
 }
 
+function anRowHtml(f) {
+  var sec = "";
+  for (var i = 0; i < f.tags.length; i++) { if (!isHiddenSecteurTag(f.tags[i])) { sec = f.tags[i]; break; } }
+  var isFav = favs.indexOf(f.slug) >= 0;
+  return '<div class="anrow' + (liaisonMode && hasLiaisonTags(f.tags) ? ' liaison-item' : '') + '" onclick="openFiche(\'' + f.slug + '\')">' +
+    '<span class="t">' + MED_PICTO + " " + esc(f.title) + "</span>" +
+    '<span class="anrow-r">' + (sec ? '<span class="s">' + esc(sec) + "</span>" : "") +
+    '<button class="star" style="padding:0 2px" title="Favori" onclick="toggleFavStar(event,\'' + f.slug + '\')">' + (isFav ? "★" : "☆") + "</button></span></div>";
+}
+function anJump(L) {
+  var el = document.getElementById("anl-" + L);
+  if (el && el.scrollIntoView) el.scrollIntoView({ block: "start" });
+}
 function openFiche(slug) {
   recents = [slug].concat(recents.filter(function (s) { return s !== slug; })).slice(0, 6);
   saveLs(LS.rec, recents);
@@ -1529,12 +1577,13 @@ function setTab(t) {
 }
 function setTag(t) { ui.tag = t || ""; ui.catOpen = false; renderHome(); }
 function clearFilters() { ui.q = ""; renderHome(); }
+var MED_PICTO = '<svg width="18" height="18" viewBox="0 0 24 24" style="vertical-align:-3px;flex:0 0 auto"><rect x="3" y="8.6" width="18" height="6.8" rx="3.4" fill="none" stroke="var(--accent)" stroke-width="1.8"/><line x1="12" y1="9.4" x2="12" y2="14.6" stroke="var(--accent)" stroke-width="1.8"/></svg>';
 function updateSearchSugg() {
   var box = document.getElementById("search-sugg");
   if (!box) return;
   var q = norm(ui.q);
   var items = q ? fiches.filter(function (f) { return norm(f.title).indexOf(q) >= 0; }).slice(0, 8) : [];
-  box.innerHTML = items.map(function (f) { return '<div class="sitem" onclick="suggPick(\'' + f.slug + '\')">💊 ' + esc(f.title) + '</div>'; }).join("");
+  box.innerHTML = items.map(function (f) { return '<div class="sitem" onclick="suggPick(\'' + f.slug + '\')">' + MED_PICTO + ' ' + esc(f.title) + '</div>'; }).join("");
   box.style.display = items.length ? "block" : "none";
 }
 function suggPick(slug) {
@@ -1794,7 +1843,7 @@ function foldSections(html) {
     var bodyEnd = (i + 1 < marks.length) ? marks[i + 1].start : html.length;
     var body = html.slice(mk.end, bodyEnd);
     var title = mk.tag.replace(/<[^>]+>/g, "");
-    var open = /quicknote|indications et doses/.test(norm(title));
+    var open = /quicknote/.test(norm(title));
     out += html.slice(pos, mk.start);
     out += '<div class="fold' + (open ? " open" : "") + '">' + mk.tag + '<div class="fold-body">' + body + "</div></div>";
     pos = bodyEnd;
@@ -2236,21 +2285,19 @@ function renderCalculateur() {
     html += "</select>";
     html += '<div id="calc-schema-wrap"></div>';
   }
-  html += '<div class="grid3" style="margin-top:6px">' +
-    '<div><label>Poids (kg)</label><input type="number" id="calc-poids" step="0.1" min="0.5" placeholder="ex : 12.5"/></div>' +
-    '<div><label>Dose</label><div style="display:flex;gap:6px"><input type="number" id="calc-dose" step="any" min="0" style="flex:1"/><select id="calc-unite" style="width:110px;flex:0 0 auto"><option value="mgkg">mg/kg</option><option value="ugkg">µg/kg</option><option value="mgm2">mg/m²</option></select></div></div>' +
-    '<div><label>Prises / jour</label><input type="number" id="calc-freq" step="1" min="1"/></div>' +
+  html += '<div style="margin-top:6px"><label>Poids (kg)</label><input type="number" id="calc-poids" step="0.1" min="0.5" placeholder="ex : 12.5" oninput="computeDose()"/></div>';
+  html += '<div id="calc-taille-wrap" style="display:none"><label>Taille (cm) — requise (dose en mg/m²)</label><input type="number" id="calc-taille" step="0.5" min="1" placeholder="ex : 95" oninput="computeDose()"/></div>';
+  html += '<div><label>Concentration (mg/mL) — optionnel, sirop/solution ou perfusion</label><input type="number" id="calc-conc" step="0.1" min="0" placeholder="ex : 24 (sirop) / 1 (perf.)" oninput="computeDose()"/></div>';
+  html += '<details id="calc-adv"><summary>⚙️ Adaptation du schéma</summary>' +
+    '<div class="grid3" style="margin-top:8px">' +
+    '<div><label>Dose</label><div style="display:flex;gap:6px"><input type="number" id="calc-dose" step="any" min="0" style="flex:1" oninput="computeDose()"/><select id="calc-unite" style="width:110px;flex:0 0 auto"><option value="mgkg">mg/kg</option><option value="ugkg">µg/kg</option><option value="mgm2">mg/m²</option></select></div></div>' +
+    '<div><label>Prises / jour</label><input type="number" id="calc-freq" step="1" min="1" oninput="computeDose()"/></div>' +
+    '<div><label>Dose max (mg/j)</label><input type="number" id="calc-cap" step="100" min="0" oninput="computeDose()"/></div>' +
     "</div>";
-  html += '<div class="grid3">' +
-    '<div><label>Dose max (mg/j) — optionnel</label><input type="number" id="calc-cap" step="100" min="0"/></div>' +
+  html += '<div class="grid3" style="margin-top:8px">' +
     '<div><label>Répartition</label><select id="calc-mode"><option value="jour">par jour</option><option value="prise">par prise</option><option value="h">par heure — perfusion continue</option><option value="min">par minute — perfusion continue</option></select></div>' +
-    "<div></div></div>";
-  html += '<div class="grid3">' +
-    '<div><label>Taille (cm) — requise si mg/m²</label><input type="number" id="calc-taille" step="0.5" min="1" placeholder="ex : 95"/></div>' +
-    '<div><label>Concentration (mg/mL) — perfusion, optionnel</label><input type="number" id="calc-conc" step="0.1" min="0" placeholder="ex : 1"/></div>' +
-    '<div><label>Durée perfusion (h) — optionnel</label><input type="number" id="calc-duree" step="0.5" min="0" placeholder="ex : 24"/></div>' +
-    "</div>";
-  html += '<button class="btn btn-primary" style="margin-top:14px" onclick="computeDose()">Calculer</button>';
+    '<div id="calc-duree-wrap" style="display:none"><label>Durée perfusion (h)</label><input type="number" id="calc-duree" step="0.5" min="0" placeholder="ex : 24" oninput="computeDose()"/></div>' +
+    "<div></div></div></details>";
   html += '<div id="calc-result"></div>';
   html += '<div class="warning-box"><strong>Avertissement :</strong> résultat calculé automatiquement — à contrôler face à la fiche et au référentiel officiel (maximum de doses, forme galénique, fonction rénale…).</div>';
   html += "</div>";
@@ -2313,6 +2360,14 @@ function applySchema() {
   iDose.value = String(p.info.min || "");
   iFreq.value = String(p.info.freq || "");
   iCap.value = String(p.info.capMg || "");
+  calcLayout();
+  computeDose();
+}
+function calcLayout() {
+  var iUnite = document.getElementById("calc-unite"), iMode = document.getElementById("calc-mode");
+  var tw = document.getElementById("calc-taille-wrap"), dw = document.getElementById("calc-duree-wrap");
+  if (tw) tw.style.display = (iUnite && iUnite.value === "mgm2") ? "" : "none";
+  if (dw) dw.style.display = (iMode && (iMode.value === "h" || iMode.value === "min")) ? "" : "none";
 }
 
 /* Conversion de la dose quand l'utilisateur change l'unité */
@@ -2336,6 +2391,7 @@ function convertUnite() {
     iMode.value = "jour";
   }
   iUnite.dataset.prev = apres;
+  calcLayout();
   computeDose();
 }
 
@@ -2385,6 +2441,7 @@ function convertRepartition() {
   var v = parseFloat((iDose.value || "").replace(",", "."));
   if (!isNaN(v) && v > 0) iDose.value = String(roundDoseVal(v * facteur));
   iMode.dataset.prev = apres;
+  calcLayout();
   computeDose();
 }
 
@@ -2448,6 +2505,7 @@ function computeDose() {
     : (isUg ? "µg/kg/" + (mode === "ugkgdose" ? "dose" : "jour")
     : (isM2 ? "mg/m²/" + (mode === "m2prise" ? "prise" : "jour") : "mg/kg/" + (mode === "prise" ? "prise" : "jour")));
   var html = '<div class="kpi-row">';
+  if (cap && cap > 0) html += '<div class="kpi"><div class="v">' + String(cap).replace(".", ",") + ' mg/j</div><div class="l">Dose max du schéma' + (capped ? " — atteinte" : "") + "</div></div>";
   if (isRate) {
     var rateTxt = (mode === "ugkgh" || mode === "ugkgmin")
       ? String(Math.round(rateVal * 100) / 100).replace(".", ",") + " µg/h (= " + String(Math.round(rateMgH * 1000) / 1000).replace(".", ",") + " mg/h)"
@@ -2456,6 +2514,10 @@ function computeDose() {
   }
   if (daily !== null) html += '<div class="kpi"><div class="v">' + (isUg ? fmtUg(daily * 1000) : fmtMg(daily)) + '</div><div class="l">Dose totale / jour</div></div>';
   if (!isRate && perPrise !== null) html += '<div class="kpi"><div class="v">' + (isUg ? fmtUg(perPrise * 1000) : fmtMg(perPrise)) + '</div><div class="l">Dose par prise (' + freq + 'x/j)</div></div>';
+  if (!isRate && conc && conc > 0) {
+    if (perPrise !== null) html += '<div class="kpi"><div class="v">' + String(Math.round(perPrise / conc * 100) / 100).replace(".", ",") + ' mL</div><div class="l">Volume par prise (' + String(conc).replace(".", ",") + ' mg/mL)</div></div>';
+    if (daily !== null) html += '<div class="kpi"><div class="v">' + String(Math.round(daily / conc * 10) / 10).replace(".", ",") + ' mL</div><div class="l">Volume total / jour</div></div>';
+  }
   html += '<div class="kpi"><div class="v">' + String(dose).replace(".", ",") + " " + unitLabel + '</div><div class="l">Règle appliquée</div></div>';
   if (bsa !== null) html += '<div class="kpi"><div class="v">' + bsa.toFixed(2).replace(".", ",") + ' m²</div><div class="l">Surface corporelle (Mosteller)</div></div>';
   if (isRate && mlH) {
@@ -2472,7 +2534,7 @@ function computeDose() {
       : (isUg ? (mode === "ugkgdose" ? "prise = " : "jour = ") + dose + " µg/kg × " + w + " kg"
       : (isM2 ? (mode === "m2prise" ? "prise = " : "jour = ") + dose + " mg/m² × " + bsa.toFixed(2) + " m² (SC = √(" + w + " kg × " + h + " cm / 3600))"
       : (mode === "prise" ? "prise = " : "jour = ") + dose + " mg/kg × " + w + " kg"))) +
-    (capped ? " → plafonné au maximum : " + cap + " mg/j" : "") + "</p>";
+    ((conc && conc > 0 && !isRate && perPrise !== null) ? " → " + String(Math.round(perPrise / conc * 100) / 100).replace(".", ",") + " mL/prise (" + String(conc).replace(".", ",") + " mg/mL)" : "") + (capped ? " → plafonné au maximum : " + cap + " mg/j" : "") + "</p>";
   if (capped) html += '<div class="warning-box">⚠️ Dose maximale atteinte : le total journalier est plafonné.</div>';
   out.innerHTML = html;
 }
@@ -2515,7 +2577,7 @@ function renderAPropos() {
   html += "</div>";
   html += '<div style="height:14px"></div>';
   html += '<div style="display:grid;gap:8px;font-size:14px">';
-  html += '<div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding:8px 2px"><span style="color:var(--muted)">Version</span><b>0.4.31</b></div>';
+  html += '<div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding:8px 2px"><span style="color:var(--muted)">Version</span><b>0.4.33</b></div>';
   html += '<div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding:8px 2px"><span style="color:var(--muted)">Créateur</span><b>Christophe Chantrain MD, PhD</b></div>';
   html += '<div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding:8px 2px"><span style="color:var(--muted)">Institution</span><b>Groupe santé CHC de Liège et Centre CLEA</b></div>';
   html += '<div style="display:flex;justify-content:space-between;padding:8px 2px"><span style="color:var(--muted)">Copyright</span><b>2026 — cchtrn</b></div>';
