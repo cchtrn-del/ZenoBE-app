@@ -17,6 +17,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#1d4ed8" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20class%3D%22logo-sq%22%20data-x%3D%22favicon%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%20512%20512%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20role%3D%22img%22%20aria-label%3D%22Logo%20ZenoBE%22%3E%20%3Cdefs%3E%20%3ClinearGradient%20id%3D%22f-bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23123E7C%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231E6FBF%22/%3E%20%3C/linearGradient%3E%20%3ClinearGradient%20id%3D%22f-brass%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23E7C55A%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23B8891F%22/%3E%20%3C/linearGradient%3E%20%3CradialGradient%20id%3D%22f-sheen%22%20cx%3D%220.3%22%20cy%3D%220.25%22%20r%3D%220.9%22%3E%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23FFFFFF%22%20stop-opacity%3D%220.18%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23FFFFFF%22%20stop-opacity%3D%220%22/%3E%20%3C/radialGradient%3E%20%3C/defs%3E%20%3Crect%20x%3D%2216%22%20y%3D%2216%22%20width%3D%22480%22%20height%3D%22480%22%20rx%3D%22108%22%20fill%3D%22url%28%23f-bg%29%22/%3E%20%3Crect%20x%3D%2216%22%20y%3D%2216%22%20width%3D%22480%22%20height%3D%22480%22%20rx%3D%22108%22%20fill%3D%22url%28%23f-sheen%29%22/%3E%20%3Crect%20x%3D%22136%22%20y%3D%2290%22%20width%3D%22240%22%20height%3D%2234%22%20rx%3D%2217%22%20fill%3D%22%23FFFFFF%22/%3E%20%3Crect%20x%3D%22136%22%20y%3D%22290%22%20width%3D%22240%22%20height%3D%2234%22%20rx%3D%2217%22%20fill%3D%22%23FFFFFF%22/%3E%20%3Cpath%20d%3D%22M%20150%20124%20L%20362%20290%20L%20362%20256%20L%20150%20124%20Z%22%20fill%3D%22%23FFFFFF%22/%3E%20%3Ctext%20x%3D%22256%22%20y%3D%22388%22%20text-anchor%3D%22middle%22%20font-family%3D%22Helvetica%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2266%22%20font-weight%3D%22bold%22%20letter-spacing%3D%223%22%3E%3Ctspan%20fill%3D%22%23FFFFFF%22%3EZeno%3C/tspan%3E%3Ctspan%20fill%3D%22url%28%23f-brass%29%22%3EBE%3C/tspan%3E%3C/text%3E%20%3Ccircle%20cx%3D%22200%22%20cy%3D%22422%22%20r%3D%229%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.95%22/%3E%20%3Ccircle%20cx%3D%22256%22%20cy%3D%22422%22%20r%3D%226.5%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.75%22/%3E%20%3Ccircle%20cx%3D%22304%22%20cy%3D%22422%22%20r%3D%224.5%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.55%22/%3E%20%3C/svg"/>
+<link rel="apple-touch-icon" href="zenobe-icon.png"/>
 <title>ZenoBE — Fiches médicaments pédiatriques (CHC)</title>
 <style>
   * { box-sizing: border-box; }
@@ -166,7 +167,7 @@
   .searchbar { display: flex; gap: 10px; margin-bottom: 14px; }
   .searchwrap { position: relative; }
   .sugg { position: absolute; top: 100%; left: 0; right: 0; z-index: 60; background: var(--card); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 10px 26px rgba(15,23,42,.16); margin-top: 4px; overflow: hidden; }
-  .sugg .sitem { padding: 10px 14px; cursor: pointer; font-size: 14px; }
+  .sugg .sitem { padding: 10px 14px; cursor: pointer; font-size: 15px; font-weight: 700; }
   .sugg .sitem:hover, .sugg .sitem:active { background: var(--soft); }
 
   .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
@@ -207,7 +208,7 @@
   }
   .dropitem {
     padding: 12px 14px; border-bottom: 1px solid #eef1f5; cursor: pointer;
-    font-weight: 700; font-size: 14px; color: inherit;
+    font-weight: 700; font-size: 15px; color: inherit;
   }
   .droplist .dropitem:last-child { border-bottom: none; }
   .dropitem:hover, .dropitem:active { background: #f0f5fc; }
@@ -320,15 +321,19 @@
 /* --- Annuaire (v0.4.33) --- */
 .annwrap { position: relative; }
 .anlist { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
-.anlist .letterhead { position: sticky; top: 0; z-index: 5; background: var(--accent); color: #fff; font-size: 12px; font-weight: 800; padding: 3px 12px; display: inline-block; border-radius: 6px; margin: 8px 0 2px 8px; }
+.anlist .letterhead { position: sticky; top: var(--lh-top, 46px); z-index: 5; background: var(--accent); color: #fff; font-size: 12px; font-weight: 800; padding: 3px 12px; display: inline-block; border-radius: 6px; margin: 8px 0 2px 8px; }
 .anrow { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 24px 8px 10px; border-bottom: 1px solid var(--border); cursor: pointer; }
 .anrow:last-child { border-bottom: none; }
 .anrow:active { background: var(--accent-soft); }
-.anrow .t { font-size: 14.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: flex; align-items: center; gap: 6px; min-width: 0; }
+.anrow .t { font-size: 15px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: flex; align-items: center; gap: 6px; min-width: 0; }
 .anrow .s { font-size: 11px; color: var(--accent); white-space: nowrap; }
 .anrow .anrow-r { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
-.anrail { position: fixed; right: 3px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; z-index: 60; }
-.anrail a { font-size: 10px; font-weight: 700; color: var(--accent); padding: 0 4px; cursor: pointer; text-shadow: 0 1px 4px var(--bg), 0 0 2px var(--bg); }
+.gl-sector { position: sticky; top: 0; z-index: 5; background: var(--accent); color: #fff; font-size: 12px; font-weight: 800; padding: 4px 12px; letter-spacing: .4px; text-transform: uppercase; border-bottom: 1px solid var(--border); }
+.anrow.liaison-item { background: var(--liaison-soft); }
+.anbar { position: sticky; top: var(--an-top, 0); z-index: 7; background: var(--card); display: flex; gap: 3px; padding: 6px 8px; border-bottom: 1px solid var(--border); overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.anbar::-webkit-scrollbar { display: none; }
+.anb { flex: 0 0 auto; min-width: 32px; height: 32px; border-radius: 8px; border: none; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 15px; cursor: pointer; padding: 0 4px; }
+.anb.on { background: var(--accent); color: #fff; }
 /* --- Calculateur live (v0.4.33) --- */
 #calc-adv { margin-top: 12px; border: 1px dashed var(--border); border-radius: 11px; padding: 10px; }
 #calc-adv summary { cursor: pointer; font-weight: 700; color: var(--accent); font-size: 13px; }
@@ -352,7 +357,7 @@
 
 <main id="view"></main>
 <footer>ZenoBE - Outil d'aide à la décision et à la prescription - Ces actes restent la responsabilité du prescripteur - Les doses calculées sont automatiques et doivent être contrôlées.</footer>
-<div style="text-align:center;font-size:11px;color:var(--muted);padding:0 16px 14px">version 0.4.35 — 2026 — copyright cchtrn</div>
+<div style="text-align:center;font-size:11px;color:var(--muted);padding:0 16px 14px">version 0.4.38 — 2026 — copyright cchtrn</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -396,7 +401,7 @@ function glHydrate(g) {
   g.text = g.text || norm(g.title + " " + (g.tags || []).join(" ") + " " + (g.md || ""));
   return g;
 }
-var guides = (loadLs(LS.gl, [])).map(function (x) { try { return glHydrate(x); } catch (e) { try { x.html = ""; x.text = ""; } catch (e2) {} return x; } });
+var guides = (loadLs(LS.gl, [])).map(function (x) { try { return glHydrate(x); } catch (e) { try { x.html = ""; x.text = ""; } catch (e2) {} return x; } }).filter(function (g) { return !isHiddenDoc(g); });
 var glCur = null; /* slug de la guideline affichée (v0.4.4) */
 var glFavs = loadLs(LS.glfav, []);
 var glRecents = loadLs(LS.glrec, []);
@@ -417,6 +422,7 @@ function importGuide(filename, md) {
     tags: tags, author: fm.author || "", created: fm.created || "", updated: fm.updated || "",
     md: body, html: mdToHtml(body, true), text: norm(title + " " + tags.join(" ") + " " + body)
   };
+  if (isHiddenDoc(g)) return { guide: null, replaced: false, skipped: true }; /* v0.4.36 : masquée (a-valider) */
   var rep = false;
   for (var i = 0; i < guides.length; i++) if (guides[i].slug === g.slug) { guides[i] = g; rep = true; break; }
   if (!rep) guides.push(g);
@@ -515,7 +521,7 @@ function importDataText(raw) {
     if (Array.isArray(d.favs)) { favs = d.favs; saveLs(LS.fav, favs); }
     if (Array.isArray(d.recents)) { recents = d.recents; saveLs(LS.rec, recents); }
     if (Array.isArray(d.guides)) {
-      guides = d.guides.map(glHydrate);
+      guides = d.guides.map(glHydrate).filter(function (g) { return !isHiddenDoc(g); });
       guides.sort(function (a, b) { return a.title.localeCompare(b.title, "fr"); });
       persistGuides();
     }
@@ -1330,6 +1336,8 @@ function searchRelevance(item, q, tags) {
 }
 var HIDDEN_SECTEUR_TAGS = ["medicament", "protocole", "pediatrie"];
 function isHiddenSecteurTag(t) { return HIDDEN_SECTEUR_TAGS.some(function (h) { return normKey(t) === normKey(h); }); }
+var HIDDEN_DOC_TAGS = ["a-valider"]; /* v0.4.36 : fiches en attente de validation, visibles uniquement dans ZenoBE Pro */
+function isHiddenDoc(f) { return (f.tags || []).some(function (t) { return HIDDEN_DOC_TAGS.some(function (h) { return normKey(t) === normKey(h); }); }); }
 function allTags() {
   var seen = {}, out = [];
   fiches.forEach(function (f) { f.tags.forEach(function (t) { if (isHiddenSecteurTag(t)) return; if (!seen[t]) { seen[t] = 1; out.push(t); } }); });
@@ -1475,14 +1483,14 @@ function renderHome() {
         groups[L].push(f);
       });
       var letters = Object.keys(groups).sort();
-      html += '<div class="annwrap"><div class="anlist">';
+      html += '<div class="annwrap"><div class="anbar" id="anbar">' + letters.map(function (L) {
+        return '<button class="anb" id="anb-' + L + '" onclick="anJump(\'' + L + '\')">' + L + "</button>";
+      }).join("") + '</div><div class="anlist">';
       letters.forEach(function (L) {
         html += '<div class="letterhead" id="anl-' + L + '">' + L + "</div>";
         groups[L].forEach(function (f) { html += anRowHtml(f); });
       });
-      html += '</div><div class="anrail">' + letters.map(function (L) {
-        return '<a onclick="anJump(\'' + L + '\')">' + L + "</a>";
-      }).join("") + "</div></div>";
+      html += "</div></div>";
     }
   } else {
     var emptyMsg = q || ui.tag ? "Aucune fiche ne correspond." : "Aucune fiche.";
@@ -1528,6 +1536,7 @@ function renderHome() {
     s.addEventListener("input", function () { ui.q = s.value; renderHome(); var s2 = document.getElementById("search"); if (s2) { s2.focus(); s2.setSelectionRange(s2.value.length, s2.value.length); } });
   }
   updateSearchSugg();
+  anLayout();
 }
 
 function cardHtml(f) {
@@ -1548,7 +1557,22 @@ function anRowHtml(f) {
 }
 function anJump(L) {
   var el = document.getElementById("anl-" + L);
-  if (el && el.scrollIntoView) el.scrollIntoView({ block: "start" });
+  if (!el) return;
+  var off = (parseFloat(document.documentElement.style.getPropertyValue("--lh-top")) || 60) + 1;
+  var y = el.getBoundingClientRect().top + window.scrollY - off;
+  window.scrollTo({ top: y, behavior: "smooth" });
+  var bs = document.querySelectorAll(".anb");
+  for (var i = 0; i < bs.length; i++) bs[i].classList.toggle("on", bs[i].id === "anb-" + L);
+}
+function anLayout() {
+  try {
+    var tb = document.querySelector(".topbar");
+    var bar = document.getElementById("anbar");
+    var h = tb ? tb.offsetHeight : 0;
+    if (bar) bar.style.top = h + "px";
+    var bh = bar ? bar.offsetHeight : 0;
+    document.documentElement.style.setProperty("--lh-top", (h + bh) + "px");
+  } catch (e) {}
 }
 function openFiche(slug) {
   recents = [slug].concat(recents.filter(function (s) { return s !== slug; })).slice(0, 6);
@@ -1560,7 +1584,9 @@ function toggleFavStar(ev, slug) {
   var i = favs.indexOf(slug);
   if (i >= 0) favs.splice(i, 1); else favs.push(slug);
   saveLs(LS.fav, favs);
+  var sy = window.scrollY || window.pageYOffset || 0;
   render();
+  window.scrollTo(0, sy);
 }
 function setTab(t) {
   if (t === "cats") {
@@ -1601,7 +1627,9 @@ function toggleGlFavStar(ev, slug) {
   var i = glFavs.indexOf(slug);
   if (i >= 0) glFavs.splice(i, 1); else glFavs.push(slug);
   saveLs(LS.glfav, glFavs);
+  var sy = window.scrollY || window.pageYOffset || 0;
   render();
+  window.scrollTo(0, sy);
 }
 function setGlTab(t) {
   if (t === "cats") {
@@ -1635,6 +1663,50 @@ function glCard(g) {
     '<button class="star" title="Favori" onclick="toggleGlFavStar(event,\'' + g.slug + '\')">' + (isFav ? "★" : "☆") + "</button>" +
     '<p class="t">' + esc(g.title) + "</p>" + tags + "<div></div></div>";
 }
+var GL_PICTO = '<svg width="18" height="18" viewBox="0 0 24 24" style="vertical-align:-3px;flex:0 0 auto"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linejoin="round"/><path d="M15 2v5h5" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+function glRowHtml(g) {
+  var isFav = glFavs.indexOf(g.slug) >= 0;
+  return '<div class="anrow' + (liaisonMode && hasLiaisonTags(g.tags) ? ' liaison-item' : '') + '" onclick="openGuide(\'' + g.slug + '\')">' +
+    '<span class="t">' + GL_PICTO + ' ' + esc(g.title) + '</span>' +
+    '<span class="anrow-r"><button class="star" style="padding:0 2px" title="Favori" onclick="toggleGlFavStar(event,\'' + g.slug + '\')">' + (isFav ? "★" : "☆") + '</button></span></div>';
+}
+function glPrioRanks() { return [["liaison", liaisonMode]]; }
+function glPrioTag(tags) {
+  var ranks = glPrioRanks();
+  for (var i = 0; i < ranks.length; i++) {
+    if (!ranks[i][1]) continue;
+    for (var j = 0; j < tags.length; j++) if (normKey(tags[j]).indexOf(ranks[i][0]) >= 0) return tags[j];
+  }
+  return "";
+}
+function glPrioRank(name) {
+  var ranks = glPrioRanks();
+  for (var i = 0; i < ranks.length; i++) if (ranks[i][1] && normKey(name).indexOf(ranks[i][0]) >= 0) return i;
+  return -1;
+}
+function glSectorOf(g) {
+  var tags = glTags(g).filter(function (t) { return !isHiddenSecteurTag(t) && normKey(t) !== "a_valider"; });
+  var pr = glPrioTag(tags);
+  if (pr) return pr;
+  if (!tags.length) return "Autres";
+  return tags.slice().sort(function (a, b) { return a.localeCompare(b, "fr"); })[0];
+}
+function glSectoredList(list) {
+  var groups = {}, order = [];
+  list.forEach(function (g) { var s = glSectorOf(g); if (!groups[s]) { groups[s] = []; order.push(s); } groups[s].push(g); });
+  order.sort(function (a, b) {
+    var pa = glPrioRank(a), pb = glPrioRank(b);
+    if (pa >= 0 || pb >= 0) { if (pa < 0) return 1; if (pb < 0) return -1; return pa - pb; }
+    if (a === "Autres") return 1; if (b === "Autres") return -1;
+    return a.localeCompare(b, "fr");
+  });
+  var html = '<div class="annwrap"><div class="anlist">';
+  order.forEach(function (s) {
+    html += '<div class="gl-sector">' + esc(s) + " · " + groups[s].length + " fiche(s)</div>";
+    groups[s].slice().sort(function (a, b) { return a.title.localeCompare(b.title, "fr"); }).forEach(function (g) { html += glRowHtml(g); });
+  });
+  return html + "</div></div>";
+}
 function renderGuidelines() {
   var view = document.getElementById("view");
   var q = norm(glUi.q);
@@ -1657,14 +1729,14 @@ function renderGuidelines() {
   if (glUi.tab === "fav") {
     var favList = guides.filter(function (g) { return glFavs.indexOf(g.slug) >= 0 && (!q || g.text.indexOf(q) >= 0); });
     html += favList.length
-      ? sect("Mes favoris · " + favList.length, '<div class="grid-fiches">' + favList.map(glCard).join("") + "</div>")
+      ? sect("Mes favoris · " + favList.length, '<div class="anlist">' + favList.map(glRowHtml).join("") + "</div>")
       : sect("Mes favoris", '<div class="empty">Aucune fiche guideline en favori — touchez l\'étoile ☆ d\'une fiche pour l\'ajouter.</div>');
   }
   if (glUi.tab === "recent") {
     var recs = glRecents.map(function (s) { return guides.find(function (g) { return g.slug === s; }); })
       .filter(Boolean).filter(function (g) { return !q || g.text.indexOf(q) >= 0; }).slice(0, 6);
     html += recs.length
-      ? sect("Récemment consultées", '<div class="grid-fiches">' + recs.map(glCard).join("") + "</div>")
+      ? sect("Récemment consultées", '<div class="anlist">' + recs.map(glRowHtml).join("") + "</div>")
       : sect("Récemment consultées", '<div class="empty">Aucune fiche guideline consultée récemment.</div>');
   }
   if (glUi.tab === "cats") {
@@ -1691,7 +1763,7 @@ function renderGuidelines() {
   var label = glUi.tag || (q ? "🔎 Résultats" : "Toutes les guidelines");
   if (list.length) {
     html += "<p style='font-size:12.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px'>" + esc(label) + " · " + list.length + "</p>";
-    html += '<div class="grid-fiches">' + list.map(glCard).join("") + "</div>";
+    html += q ? '<div class="anlist">' + list.map(glRowHtml).join("") + "</div>" : glSectoredList(list);
   } else if (!glUi.tab || glUi.tab === "cats") {
     html += '<div class="empty">' + (q || glUi.tag ? "Aucune fiche guideline ne correspond." : "Aucune fiche guideline.") + "</div>";
   }
@@ -2625,7 +2697,7 @@ function renderAPropos() {
   html += "</div>";
   html += '<div style="height:14px"></div>';
   html += '<div style="display:grid;gap:8px;font-size:14px">';
-  html += '<div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding:8px 2px"><span style="color:var(--muted)">Version</span><b>0.4.35</b></div>';
+  html += '<div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding:8px 2px"><span style="color:var(--muted)">Version</span><b>0.4.36</b></div>';
   html += '<div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding:8px 2px"><span style="color:var(--muted)">Créateur</span><b>Christophe Chantrain MD, PhD</b></div>';
   html += '<div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding:8px 2px"><span style="color:var(--muted)">Institution</span><b>Groupe santé CHC de Liège et Centre CLEA</b></div>';
   html += '<div style="display:flex;justify-content:space-between;padding:8px 2px"><span style="color:var(--muted)">Copyright</span><b>2026 — cchtrn</b></div>';
