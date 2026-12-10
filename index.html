@@ -306,6 +306,15 @@
     border: 1px solid rgba(255,255,255,.55);
   }
   @media print { html.glass .topbar { background: linear-gradient(135deg, var(--g1), var(--accent)); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+  /* ---------- Twenty7 : BE menthe-aqua, badge PRO, bandeau Glass plus foncé ---------- */
+  .be-accent { color: #E7C55A; }
+  html.t-aqua .be-accent { background: linear-gradient(135deg, #C9F7F0, #7FDFD0); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+  .pro-badge { background: #E7C55A; color: #123E7C; border-radius: 6px; vertical-align: middle; }
+  html.t-aqua .pro-badge { background: linear-gradient(135deg, #C9F7F0, #7FDFD0); color: #0B5450; }
+  html.glass.t-aqua .topbar {
+    background: linear-gradient(135deg, color-mix(in srgb, var(--g1) 72%, transparent), color-mix(in srgb, var(--accent) 68%, transparent));
+    border-bottom: 1px solid rgba(255,255,255,.35);
+  }
 
   html.dark .btn, html.dark .chip, html.dark .theme-btn, html.dark .dropbar, html.dark .droplist { background: var(--card); }
   html.dark .chip { color: var(--ink); }
@@ -398,7 +407,7 @@
 
 <div class="topbar">
   <div class="sq-row">
-  <div class="brand"><span class="logo" style="font-weight:800;font-size:20px;letter-spacing:.4px">Zeno<span style="color:#E7C55A">BE</span></span></div>
+  <div class="brand"><span class="logo" style="font-weight:800;font-size:20px;letter-spacing:.4px">Zeno<span class="be-accent">BE</span></span></div>
   <nav class="nav" id="nav">
     <a href="#/" data-r="/">Fiches</a>
     <a href="#/guidelines" data-r="/guidelines">Guidelines</a>
@@ -425,7 +434,7 @@
 
 <main id="view"></main>
 <footer>ZenoBE - Outil d'aide à la décision et à la prescription - Ces actes restent la responsabilité du prescripteur.</footer>
-<div style="text-align:center;font-size:11px;color:var(--muted);padding:0 16px 14px">version 0.4.64 — 2026 — copyright cchtrn</div>
+<div style="text-align:center;font-size:11px;color:var(--muted);padding:0 16px 14px">version 0.4.68 — 2026 — copyright cchtrn</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -434,7 +443,7 @@
 /* ================================================================
    État et persistance
 ================================================================ */
-var LS = { diag: "fm.diag.v1", fiches: "fm.fiches.v2", cfg: "fm.github.v2", fav: "fm.fav.v2", rec: "fm.recents.v2", theme: "fm.theme.v1", docs: "fm.docs.v1", bin: "fm.bin.v1", dark: "fm.dark.v1", font: "fm.font.v1", liaison: "fm.liaison.v1", glass: "fm.glass.v1", exportAt: "fm.export.v1",
+var LS = { diag: "fm.diag.v1", fiches: "fm.fiches.v2", cfg: "fm.github.v2", fav: "fm.fav.v2", rec: "fm.recents.v2", theme: "fm.theme.v1", docs: "fm.docs.v1", bin: "fm.bin.v1", dark: "fm.dark.v1", font: "fm.font.v1", liaison: "fm.liaison.v1", glass: "fm.glass.v1", glassAuto: "fm.glassauto.v1", glassPrev: "fm.glassprev.v1", exportAt: "fm.export.v1",
   gl: "fm.guides.v1", glfav: "fm.glfav.v1", glrec: "fm.glrec.v1", glfolder: "fm.glfolder.v1", shas: "fm.shas.v1" };
 
 function loadLs(key, fallback) {
@@ -463,6 +472,8 @@ var favs = loadLs(LS.fav, []);
 var recents = loadLs(LS.rec, []);
 var darkMode = loadLs(LS.dark, false);
 var glassMode = loadLs(LS.glass, false);
+var glassAuto = loadLs(LS.glassAuto, false); /* Glass activé automatiquement par le thème Twenty7 */
+var glassPrev = loadLs(LS.glassPrev, false); /* valeur Glass à restaurer en quittant Twenty7 */
 var fontScale = loadLs(LS.font, 100);
 var glUi = { q: "", tag: "", tab: "", catOpen: false };
 function glHydrate(g) {
@@ -517,6 +528,7 @@ var THEMES = {
   encre: { nom: "Encre", accent: "#000000", soft: "#ededed", bg: "#f2f2f2", border: "#d4d4d4", g1: "#000000", g2: "#555555", deep: "#111111" },
   safran: { nom: "Safran", accent: "#EA580C", soft: "#F6EDE4", bg: "#FFFFFF", border: "#E7E5E4", g1: "#EA580C", g2: "#EA580C", deep: "#9A3412" },
   miel: { nom: "Miel", accent: "#D4A017", soft: "#F6EFDC", bg: "#FFFFFF", border: "#E7E5E4", g1: "#D4A017", g2: "#D4A017", deep: "#7A5900" },
+  aqua: { nom: "Twenty7", accent: "#2BB3A8", soft: "#e6f7f5", bg: "#f2fbfa", border: "#d3eeea", g1: "#0E6E68", g2: "#5FD6CC", deep: "#0E6E68", be1: "#C9F7F0", be2: "#7FDFD0" },
 };
 var curTheme = loadLs(LS.theme, "bleu");
 var liaisonMode = loadLs(LS.liaison, false);
@@ -552,6 +564,7 @@ function applyTheme(id) {
   if (mt) mt.setAttribute("content", t.g1);
   try { document.documentElement.classList.toggle("dark", !!darkMode); } catch (e) {}
   try { document.documentElement.classList.toggle("glass", !!glassMode); } catch (e) {}
+  try { document.documentElement.classList.toggle("t-aqua", curTheme === "aqua"); } catch (e) {}
   saveLs(LS.theme, curTheme);
 }
 function setDark(v) { darkMode = !!v; saveLs(LS.dark, darkMode); applyTheme(curTheme); render(); }
@@ -559,7 +572,7 @@ function setGlass(v) { glassMode = !!v; saveLs(LS.glass, glassMode); applyTheme(
 function setFont(v) { fontScale = v; saveLs(LS.font, v); applyFont(); render(); }
 function applyFont() { try { document.body.style.zoom = fontScale / 100; } catch (e) {} }
 function exportData() {
-  var data = { app: "ZenoBE", v: 1, date: new Date().toISOString(), fiches: fiches.map(slimFiche), favs: favs, recents: recents, guides: guides, glFavs: glFavs, glRecents: glRecents, theme: curTheme, dark: darkMode, glass: glassMode, font: fontScale, cfg: { user: cfg.user, repo: cfg.repo, branch: cfg.branch, folder: cfg.folder } };
+  var data = { app: "ZenoBE", v: 1, date: new Date().toISOString(), fiches: fiches.map(slimFiche), favs: favs, recents: recents, guides: guides, glFavs: glFavs, glRecents: glRecents, theme: curTheme, dark: darkMode, glass: glassMode, glassAuto: glassAuto, glassPrev: glassPrev, font: fontScale, cfg: { user: cfg.user, repo: cfg.repo, branch: cfg.branch, folder: cfg.folder } };
   try { saveLs(LS.exportAt, new Date().toISOString()); } catch (e) {}
   var a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: "application/json" }));
@@ -604,6 +617,8 @@ function importDataText(raw) {
     if (d.theme && THEMES[d.theme]) applyTheme(d.theme);
     if (d.dark !== undefined) setDark(!!d.dark);
     if (d.glass !== undefined) setGlass(!!d.glass);
+    if (d.glassAuto !== undefined) { glassAuto = !!d.glassAuto; saveLs(LS.glassAuto, glassAuto); }
+    if (d.glassPrev !== undefined) { glassPrev = !!d.glassPrev; saveLs(LS.glassPrev, glassPrev); }
     if (d.font) setFont(d.font);
     toast("✅ " + d.fiches.length + " fiche(s) restaurée(s)");
     render();
@@ -774,7 +789,7 @@ function zenPictoDefs(uid) {
     '<linearGradient id="zt' + uid + '" x1="0" y1="0" x2="0" y2="1">' +
     '<stop offset="0" stop-color="' + th.g1 + '"/><stop offset="1" stop-color="' + th.g2 + '"/></linearGradient>' +
     '<linearGradient id="zb' + uid + '" x1="0" y1="0" x2="0" y2="1">' +
-    '<stop offset="0" stop-color="#E7C55A"/><stop offset="1" stop-color="#B8891F"/></linearGradient>' +
+    '<stop offset="0" stop-color="' + ((THEMES[curTheme] || THEMES.bleu).be1 || "#E7C55A") + '"/><stop offset="1" stop-color="' + ((THEMES[curTheme] || THEMES.bleu).be2 || "#B8891F") + '"/></linearGradient>' +
     '</defs>';
 }
 function zenTile(p, bare) {
@@ -1527,6 +1542,7 @@ function allTags() {
 }
 
 function render() {
+  if (sqCorpus() === "normes") nmUi.q = ""; /* v0.4.65 : la recherche Mesures ne persiste pas entre les pages */
   try { renderInner(); sqSyncBar(); }
   catch (e) {
     try {
@@ -2095,7 +2111,12 @@ var SQ_CLOCK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stro
 var SQ_X = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 var SQ_MENUS = { fav: { label: "Favoris", icon: SQ_STAR }, cats: { label: "Secteurs", icon: SQ_TAG }, recent: { label: "Récents", icon: SQ_CLOCK } };
 var sqHold = false, sqOpen = false, sqHoverKey = "";
-function sqCorpus() { return window.location.hash.indexOf("#/guideline") === 0 ? "gl" : "med"; }
+function sqCorpus() {
+  var h = window.location.hash || "";
+  if (h.indexOf("#/guideline") === 0) return "gl";
+  if (h.indexOf("#/laboratoire") === 0 || h.indexOf("#/scores") === 0 || h.indexOf("#/biometrie") === 0 || h.indexOf("#/protocoles") === 0) return "normes";
+  return "med";
+}
 function sqApply() {
   var m = document.getElementById("sq-menu");
   var b = document.getElementById("sq-burger");
@@ -2139,6 +2160,7 @@ function sqCommit(key, ev) {
   if (ev) { if (ev.stopPropagation) ev.stopPropagation(); if (ev.preventDefault) ev.preventDefault(); }
   sqHold = false; sqOpen = false; sqHoverKey = "";
   sqApply();
+  if (sqCorpus() === "normes") return; /* v0.4.65 : menus Favoris/Secteurs/Récents = corpus médicaments uniquement */
   if (sqCorpus() === "gl") {
     glUi.tab = key; glUi.catOpen = key === "cats";
     var h = window.location.hash || "#/guidelines";
@@ -2181,11 +2203,13 @@ document.addEventListener("mouseup", sqDocUp);
 document.addEventListener("touchend", sqDocUp);
 document.addEventListener("touchcancel", sqDocUp);
 function sqClear() {
-  if (sqCorpus() === "gl") glUi.q = ""; else ui.q = "";
+  var c0 = sqCorpus();
+  if (c0 === "gl") glUi.q = ""; else if (c0 === "normes") nmUi.q = ""; else ui.q = "";
   var s0 = document.getElementById("search"); if (s0) s0.value = "";
   var x0 = document.getElementById("sq-x"); if (x0) x0.classList.remove("show");
   var box0 = document.getElementById("search-sugg"); if (box0) { box0.innerHTML = ""; box0.style.display = "none"; }
-  if (sqCorpus() === "gl") {
+  if (c0 === "normes") { render(); }
+  else if (sqCorpus() === "gl") {
     var h = window.location.hash || "#/guidelines";
     if (h.indexOf("#/guidelines") !== 0) window.location.hash = "#/guidelines"; else renderGuidelines();
   } else {
@@ -2196,21 +2220,23 @@ function sqClear() {
 }
 function sqInput(v) {
   var c = sqCorpus();
-  if (c === "gl") glUi.q = v; else ui.q = v;
+  if (c === "gl") glUi.q = v; else if (c === "normes") nmUi.q = v; else ui.q = v;
+  if (c === "normes") { renderNormesResults(); sqSyncBar(); return; } /* v0.4.65 : recherche locale à la partie Mesures */
   var h = window.location.hash || "#/";
   if (c === "gl") { if (h.indexOf("#/guidelines") !== 0) window.location.hash = "#/guidelines"; else renderGuidelines(); }
   else { if (h !== "#/" && h !== "#") window.location.hash = "#/"; else renderHome(); }
 }
 function sqSyncBar() {
-  var gl = sqCorpus() === "gl";
+  var c = sqCorpus();
+  var gl = c === "gl";
   var s = document.getElementById("search");
   if (s) {
-    var v = gl ? glUi.q : ui.q;
+    var v = c === "normes" ? nmUi.q : (gl ? glUi.q : ui.q);
     if (s.value !== v) s.value = v;
-    s.placeholder = gl ? "Rechercher une guideline, un secteur, un sujet…" : "Rechercher un médicament, une indication, une dose…";
+    s.placeholder = gl ? "Rechercher une guideline, un secteur, un sujet…" : c === "normes" ? "Rechercher un score, une norme de laboratoire\u2026" : "Rechercher un médicament, une indication, une dose…";
   }
   var x = document.getElementById("sq-x");
-  if (x) x.classList.toggle("show", !!(gl ? glUi.q : ui.q));
+  if (x) x.classList.toggle("show", !!(c === "normes" ? nmUi.q : (gl ? glUi.q : ui.q)));
   if (!sqHold && !sqOpen) sqApply();
 }
 var sqBootDone = false;
@@ -3071,7 +3097,7 @@ function renderAPropos() {
   html += '<div style="margin-top:16px">';
   html += '<div style="font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin-bottom:6px">Version &amp; int\u00e9grit\u00e9</div>';
   html += '<div style="border:1px solid var(--border);border-radius:12px;padding:2px 12px">';
-  html += '<div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding:9px 0"><span style="color:var(--muted)">Version</span><b>0.4.64</b></div>';
+  html += '<div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding:9px 0"><span style="color:var(--muted)">Version</span><b>0.4.68</b></div>';
   html += '<div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0"><span style="color:var(--muted)">Empreinte d\u2019int\u00e9grit\u00e9</span><button class="btn" style="padding:4px 10px;font-size:12px" onclick="verifPrint()">V\u00e9rifier</button></div>';
   html += '<div id="print-out" style="font-size:12.5px;color:var(--muted);padding:0 2px 8px;word-break:break-all"></div>';
   html += "</div></div>";
@@ -3141,7 +3167,7 @@ function renderReglInterface() {
     html += '<button class="theme-btn' + (actif ? " on" : "") + '" onclick="setTheme(\'' + id + '\')" ' +
       'style="display:flex;align-items:center;gap:8px;font-size:14px">' +
       '<span style="display:inline-flex;gap:2px">' +
-      [t.g1, t.g2, "#E7C55A"].map(function (c) {
+      [t.g1, t.g2, t.be1 || "#E7C55A"].map(function (c) {
         return '<span style="width:15px;height:15px;border-radius:5px;background:' + c + ';border:1px solid rgba(0,0,0,.15);display:inline-block"></span>';
       }).join("") + "</span>" +
       (actif ? "✓ " : "") + t.nom + "</button>";
@@ -3165,7 +3191,12 @@ function renderReglInterface() {
   view.innerHTML = html;
 }
 
-function setTheme(id) { applyTheme(id); render(); }
+function setTheme(id) {
+  var wasAqua = curTheme === "aqua", isAqua = id === "aqua";
+  if (isAqua && !wasAqua && !glassAuto) { glassPrev = glassMode; saveLs(LS.glassPrev, glassPrev); glassAuto = true; saveLs(LS.glassAuto, true); if (!glassMode) { glassMode = true; saveLs(LS.glass, true); } }
+  else if (!isAqua && wasAqua && glassAuto) { glassAuto = false; saveLs(LS.glassAuto, false); glassMode = !!glassPrev; saveLs(LS.glass, glassMode); }
+  applyTheme(id); render();
+}
 
 function renderImport() {
   var lastSync = cfg.lastSync ? new Date().toLocaleString("fr-BE") : "jamais";
@@ -4203,6 +4234,38 @@ function docsShowList(kind) {
   if (!html) html = '<div class="warning-box">Aucun fichier .md pour cette partie dans le dossier « _7.scores_et_labos » du dépôt. Utilisez la synchronisation générale (🔄) après avoir ajouté vos fichiers.</div>';
   else html = '<div class="card" style="padding:6px 16px">' + html + "</div>";
   list.innerHTML = html;
+}
+
+/* v0.4.65 : recherche locale à la partie Mesures (Labo / Scores) */
+var nmUi = { q: "" };
+function nmSearchRows() {
+  var q = docsNorm(nmUi.q.trim());
+  var names = Object.keys(DOCS_CACHE.files).sort();
+  var rows = [];
+  for (var i = 0; i < names.length; i++) {
+    var parts = splitFiche(DOCS_CACHE.files[names[i]].md);
+    var part = docKindOf(parts.fm);
+    if (part !== "labo" && part !== "scores" && part !== "both") continue;
+    var kind = part === "scores" ? "scores" : "labo";
+    var route = kind === "scores" ? "scores" : "laboratoire";
+    var base = names[i].replace(/\.md$/i, "");
+    var t = (parts.fm && typeof parts.fm.titre === "string" && parts.fm.titre.trim()) ? parts.fm.titre.trim() : base;
+    var d = (parts.fm && typeof parts.fm.description === "string" && parts.fm.description.trim()) ? parts.fm.description.trim() : "Document « " + base + " »";
+    if (q && docsNorm(t + " " + d).indexOf(q) < 0) continue;
+    rows.push({ t: t, d: d, kind: kind, href: "#/" + route + "/view/" + encodeURIComponent(names[i]) });
+  }
+  return rows;
+}
+function renderNormesResults() {
+  var view = document.getElementById("view");
+  var rows = nmSearchRows();
+  var html = '<div class="page-title">R\u00e9sultats dans Mesures</div>' +
+    '<div class="field-note" style="margin:4px 0 10px">' + rows.length + ' document(s) — Scores cliniques, Laboratoire.</div>';
+  var body = "";
+  for (var j = 0; j < rows.length; j++) body += docRow(rows[j].kind, rows[j], j === rows.length - 1);
+  if (!body) body = '<div class="warning-box">Aucun document ne correspond à « ' + esc(nmUi.q.trim()) + ' » dans Scores cliniques ou Laboratoire ou Protocoles HOP.</div>';
+  else body = '<div class="card" style="padding:6px 16px">' + body + "</div>";
+  view.innerHTML = html + body;
 }
 
 function docsStatus(m) { var s = document.getElementById("docs-status"); if (s) s.innerHTML = m; }
